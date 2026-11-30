@@ -28,10 +28,18 @@ function WhatsAppIcon() {
   );
 }
 
-function OneXBetLogo() {
+function PlatformLogo({ name }) {
+  if (name === '1XBET') {
   return (
     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1a5ca8] text-[10px] font-black text-white">
       1X
+    </span>
+  );
+  }
+
+  return (
+    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#168b51] text-[10px] font-black text-white">
+      P
     </span>
   );
 }
@@ -76,7 +84,7 @@ export default function PlatformsCard() {
               className="flex items-center gap-2 rounded-2xl bg-slate-100 px-3 py-2.5 text-sm font-bold text-slate-800 transition-colors hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
               title={`Rejoindre ${p.name}`}
             >
-              <OneXBetLogo />
+              <PlatformLogo name={p.name} />
               {p.name}
             </a>
           ))}

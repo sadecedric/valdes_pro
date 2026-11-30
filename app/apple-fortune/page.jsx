@@ -1,11 +1,13 @@
 'use client';
 
 import { useState } from 'react';
+import { PLATFORMS } from '@/lib/config';
 
 const multipliers = ['×349.68', '×69.93', '×27.97', '×11.18', '×6.71', '×4.02', '×2.41', '×1.93', '×1.54', '×1.23'];
 
 export default function AppleFortunePage() {
   const [loggedIn, setLoggedIn] = useState(false);
+  const [showLogin, setShowLogin] = useState(false);
   const [id, setId] = useState('');
   const [promo, setPromo] = useState('');
   const [error, setError] = useState('');
@@ -52,26 +54,39 @@ export default function AppleFortunePage() {
       {!loggedIn ? (
         <>
           <section className="fortune-intro">
-            <button className="fortune-primary" onClick={() => document.getElementById('fortune-id')?.focus()}>ACCÉDER AU BOT</button>
+            <button className="fortune-primary" onClick={() => setShowLogin(true)}>ACCÉDER AU BOT</button>
             <div className="fortune-promo-card">
               <h2>INSCRIPTION AVEC LE CODE PROMO ZEL55</h2>
-              <button className="fortune-primary">S&apos;INSCRIRE SUR PARIPESSA</button>
+              <div className="fortune-bookmaker-links">
+                {PLATFORMS.map((platform) => (
+                  <a className="fortune-primary fortune-link-button" key={platform.name} href={platform.url} target="_blank" rel="noopener noreferrer">
+                    S&apos;INSCRIRE SUR {platform.name}
+                  </a>
+                ))}
+              </div>
             </div>
+            <section className="fortune-assistant-card">
+              <h2>ASSISTANT IA</h2>
+              <p>Posez votre question sur le bot HACK APPLE OF FORTUNE 🍎</p>
+              <a className="fortune-ask-button" href="/">POSER UNE QUESTION</a>
+            </section>
           </section>
-          <div className="fortune-backdrop" />
-          <section className="fortune-dialog" aria-labelledby="login-heading">
-            <button className="fortune-close" onClick={() => window.location.assign('/')} aria-label="Fermer">×</button>
-            <h1 id="login-heading">ACCÈS AU BOT</h1>
-            <p>Saisissez votre ID et votre code promo autorisés.</p>
-            <form onSubmit={login}>
-              <label htmlFor="fortune-id">ID</label>
-              <input id="fortune-id" inputMode="numeric" autoComplete="username" value={id} onChange={(e) => setId(e.target.value)} required />
-              <label htmlFor="fortune-promo">Code promo</label>
-              <input id="fortune-promo" autoComplete="off" value={promo} onChange={(e) => setPromo(e.target.value)} required />
-              {error && <p className="fortune-error" role="alert">{error}</p>}
-              <button className="fortune-submit" type="submit" disabled={loading}>{loading ? 'VÉRIFICATION…' : 'VALIDER'}</button>
-            </form>
-          </section>
+          {showLogin && <>
+            <div className="fortune-backdrop" onClick={() => setShowLogin(false)} />
+            <section className="fortune-dialog" aria-labelledby="login-heading">
+              <button className="fortune-close" onClick={() => setShowLogin(false)} aria-label="Fermer">×</button>
+              <h1 id="login-heading">ACCÈS AU BOT</h1>
+              <p>Saisissez votre ID et votre code promo autorisés.</p>
+              <form onSubmit={login}>
+                <label htmlFor="fortune-id">ID</label>
+                <input id="fortune-id" inputMode="numeric" autoComplete="username" value={id} onChange={(e) => setId(e.target.value)} required />
+                <label htmlFor="fortune-promo">Code promo</label>
+                <input id="fortune-promo" autoComplete="off" value={promo} onChange={(e) => setPromo(e.target.value)} required />
+                {error && <p className="fortune-error" role="alert">{error}</p>}
+                <button className="fortune-submit" type="submit" disabled={loading}>{loading ? 'VÉRIFICATION…' : 'VALIDER'}</button>
+              </form>
+            </section>
+          </>}
         </>
       ) : (
         <>

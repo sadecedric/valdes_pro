@@ -76,6 +76,11 @@ body {
 .fortune-primary, .fortune-submit { width: 100%; min-height: 68px; border: 2px solid #21451b; border-radius: 16px; background: #397b20; color: #061107; font-size: 22px; font-weight: 800; cursor: pointer; }
 .fortune-promo-card { margin-top: 42px; padding: 28px; border: 1px solid #18341e; border-radius: 28px; text-align: center; }
 .fortune-promo-card h2 { color: #ffca42; font-size: 22px; }
+.fortune-link-button { display: flex; align-items: center; justify-content: center; margin: 24px 0 4px; color: inherit; text-decoration: none; }
+.fortune-assistant-card { margin-top: 40px; padding: 26px clamp(18px, 5vw, 32px) 32px; border: 1px solid #244329; border-radius: 30px; background: rgba(0, 13, 5, .45); text-align: center; }
+.fortune-assistant-card h2 { margin: 4px 0 20px; color: #ffca42; font-size: 22px; }
+.fortune-assistant-card p { margin: 0 0 22px; color: #b7c2ad; font-size: 18px; line-height: 1.5; }
+.fortune-ask-button { display: flex; min-height: 64px; align-items: center; justify-content: center; border: 2px solid #21451b; border-radius: 15px; background: #397b20; color: #061107; font-size: 20px; font-weight: 800; text-decoration: none; }
 .fortune-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, .76); }
 .fortune-dialog { position: fixed; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(100%, 720px); padding: 42px clamp(24px, 7vw, 50px) 48px; border: 2px solid #214525; background: #001407; }
 .fortune-dialog h1 { margin: 0; color: #ffca42; font-size: 36px; font-weight: 500; text-align: center; }
