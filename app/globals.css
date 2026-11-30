@@ -67,3 +67,36 @@ body {
   height: 5px;
   border-radius: 9999px;
 }
+
+.fortune-page { min-height: 100dvh; overflow-x: hidden; background: #001809; color: #f4f3e8; font-family: Arial, sans-serif; padding: 22px clamp(16px, 5vw, 40px); }
+.fortune-header { height: 58px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #52612a; margin: 0 auto 30px; max-width: 720px; }
+.fortune-title { color: #ffca42; font-size: clamp(22px, 5vw, 36px); font-weight: 800; text-decoration: none; white-space: nowrap; }
+.fortune-exit { color: #ffca42; font-size: 28px; text-decoration: none; }
+.fortune-intro { max-width: 720px; margin: auto; }
+.fortune-primary, .fortune-submit { width: 100%; min-height: 68px; border: 2px solid #21451b; border-radius: 16px; background: #397b20; color: #061107; font-size: 22px; font-weight: 800; cursor: pointer; }
+.fortune-promo-card { margin-top: 42px; padding: 28px; border: 1px solid #18341e; border-radius: 28px; text-align: center; }
+.fortune-promo-card h2 { color: #ffca42; font-size: 22px; }
+.fortune-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, .76); }
+.fortune-dialog { position: fixed; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(100%, 720px); padding: 42px clamp(24px, 7vw, 50px) 48px; border: 2px solid #214525; background: #001407; }
+.fortune-dialog h1 { margin: 0; color: #ffca42; font-size: 36px; font-weight: 500; text-align: center; }
+.fortune-dialog > p { margin: 12px 0 46px; color: #b7c2ad; font-size: 20px; text-align: center; }
+.fortune-close { position: absolute; top: 22px; right: 28px; border: 0; background: transparent; color: #aab4a8; font-size: 34px; cursor: pointer; }
+.fortune-dialog form { display: grid; gap: 10px; }
+.fortune-dialog label { margin-top: 8px; font-size: 20px; }
+.fortune-dialog input { width: 100%; height: 74px; border: 2px solid #d6e0dc; border-radius: 16px; background: #001508; color: white; padding: 0 16px; font-size: 21px; outline-color: #9bc4ff; }
+.fortune-submit { margin-top: 14px; }
+.fortune-submit:disabled { opacity: .7; cursor: wait; }
+.fortune-dialog .fortune-error { margin: 4px 0 0; color: #ff9696; font-size: 15px; text-align: left; }
+.fortune-board { width: min(100%, 560px); margin: 20px auto 24px; display: grid; gap: clamp(8px, 2vw, 14px); }
+.fortune-row { display: grid; grid-template-columns: minmax(62px, .8fr) repeat(5, 1fr); align-items: center; gap: clamp(5px, 1.5vw, 12px); }
+.fortune-multiplier { color: #bdc7be; font-weight: 700; font-size: clamp(12px, 3vw, 17px); text-align: center; }
+.fortune-cell { aspect-ratio: 1; display: grid; place-items: center; transition: transform .2s, filter .2s; }
+.fortune-cell img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 2px #00110c); }
+.fortune-cell.is-predicted { filter: drop-shadow(0 0 6px #ffd54c); transform: scale(1.08); }
+.fortune-actions { position: sticky; bottom: 0; display: flex; gap: 14px; width: min(100%, 560px); margin: auto; padding: 16px 0; border-top: 1px solid #244329; background: #001809; }
+.fortune-actions button { flex: 1; min-height: 84px; border: 0; border-radius: 14px; color: white; font-size: 16px; font-weight: 800; cursor: pointer; }
+.fortune-clear { background: #06180d; border: 1px solid #173723 !important; }
+.fortune-predict { background: #bd2024; }
+.fortune-predict:disabled { background: #6d2424; color: #d5bdbd; cursor: default; }
+.fortune-note { max-width: 560px; margin: 0 auto; color: #a7b8a7; text-align: center; font-size: 12px; }
+@media (max-height: 700px) { .fortune-dialog { padding-top: 28px; padding-bottom: 28px; } .fortune-dialog > p { margin-bottom: 20px; } .fortune-dialog input { height: 56px; } }

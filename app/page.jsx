@@ -6,8 +6,9 @@ import ChatBubble from '@/components/ChatBubble';
 import VoiceNote from '@/components/VoiceNote';
 import PlatformsCard from '@/components/PlatformsCard';
 import ChatInput from '@/components/ChatInput';
-import { WELCOME_MESSAGE, QUICK_REPLIES } from '@/lib/config';
+import { WELCOME_MESSAGE, QUICK_REPLIES, SIGNUP_REPLY } from '@/lib/config';
 import { sendMessage } from '@/services/chatApi';
+import { useRouter } from 'next/navigation';
 
 function getSessionId() {
   const key = 'dj_session_id';
@@ -17,6 +18,7 @@ function getSessionId() {
 }
 
 export default function Page() {
+  const router = useRouter();
   const [isDark, setIsDark] = useState(false);
   const [messages, setMessages] = useState([]);
   const [history, setHistory] = useState([
@@ -35,12 +37,33 @@ export default function Page() {
   }, [messages, isLoading]);
 
   const handleSend = async (text) => {
+    const normalizedText = text.toLocaleLowerCase('fr');
+    const asksForPredictor = /\b(bot|pr[ée]dicteur|predictor|pr[ée]dictions?)\b/i.test(normalizedText);
+    if (asksForPredictor) {
+      router.push('/apple-fortune');
+      return;
+    }
+
     const currentHistory = history;
 
     setMessages((prev) => [
       ...prev,
       { id: Date.now(), sender: 'user', text },
     ]);
+
+    if (text.trim().toLocaleLowerCase('fr').includes('comment s\'inscrire')) {
+      setMessages((prev) => [
+        ...prev,
+        { id: Date.now() + 1, sender: 'assistant', text: SIGNUP_REPLY },
+      ]);
+      setHistory((prev) => [
+        ...prev,
+        { role: 'user', content: text },
+        { role: 'assistant', content: SIGNUP_REPLY },
+      ]);
+      return;
+    }
+
     setIsLoading(true);
 
     try {
@@ -81,21 +104,21 @@ export default function Page() {
             <VoiceNote src="/welcome.ogg" />
           </ChatBubble>
 
-          {messages.length === 0 && (
-            <div className="space-y-2.5 pt-1">
-              {QUICK_REPLIES.map((q) => (
-                <button
-                  key={q}
-                  type="button"
-                  onClick={() => handleSend(q)}
-                  disabled={isLoading}
-                  className="w-full rounded-2xl border-2 border-violet-300 bg-white/70 px-4 py-3.5 text-left text-[15px] font-bold text-violet-800 transition-colors hover:bg-violet-100 active:scale-[0.99] disabled:opacity-50 dark:border-violet-500/40 dark:bg-slate-900/60 dark:text-violet-200 dark:hover:bg-slate-800"
-                >
-                  {q}
-                </button>
-              ))}
-            </div>
-          )}
+          <div className="space-y-2.5 pt-1">
+            {QUICK_REPLIES.map((q) => (
+              <button
+                key={q}
+                type="button"
+                onClick={() => q.toLocaleLowerCase('fr').includes('apple of fortune')
+                  ? router.push('/apple-fortune')
+                  : handleSend(q)}
+                disabled={isLoading}
+                className="w-full rounded-2xl border-2 border-violet-300 bg-white/70 px-4 py-3.5 text-left text-[15px] font-bold text-violet-800 transition-colors hover:bg-violet-100 active:scale-[0.99] disabled:opacity-50 dark:border-violet-500/40 dark:bg-slate-900/60 dark:text-violet-200 dark:hover:bg-slate-800"
+              >
+                {q}
+              </button>
+            ))}
+          </div>
 
           {messages.map((msg) => (
             <ChatBubble key={msg.id} sender={msg.sender} text={msg.text} />

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <radialGradient id="disc" cx="35%" cy="28%" r="76%"><stop stop-color="#20ae62"/><stop offset=".62" stop-color="#08773c"/><stop offset="1" stop-color="#064324"/></radialGradient>
+    <radialGradient id="fruit" cx="35%" cy="25%" r="80%"><stop stop-color="#ff6556"/><stop offset=".45" stop-color="#d81725"/><stop offset=".82" stop-color="#9a071b"/><stop offset="1" stop-color="#5c0716"/></radialGradient>
+    <linearGradient id="leaf" x1="47" y1="10" x2="68" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#b9e85e"/><stop offset="1" stop-color="#358d37"/></linearGradient>
+    <clipPath id="round"><circle cx="50" cy="50" r="44"/></clipPath>
+  </defs>
+  <circle cx="50" cy="52" r="48" fill="#063e26"/>
+  <circle cx="50" cy="49" r="46" fill="url(#disc)" stroke="#31b96e" stroke-width="3"/>
+  <circle cx="50" cy="49" r="40" stroke="#07562e" stroke-width="2"/>
+  <g clip-path="url(#round)" stroke="#07572f" stroke-width="2" opacity=".72"><path d="M5 35h90M4 55h92M8 75h84"/><path d="M22 10c-5 24-5 53 0 78M78 10c5 24 5 53 0 78" opacity=".4"/></g>
+  <path d="M49 25c0-8 4-12 9-15" stroke="#65341d" stroke-width="4" stroke-linecap="round"/>
+  <path d="M53 19c9-11 19-9 22-7-1 9-9 16-21 13" fill="url(#leaf)" stroke="#226b31" stroke-width="2"/>
+  <path d="M56 22c6-4 11-6 16-8" stroke="#e1ef86" stroke-width="1.5"/>
+  <path d="M49 31c-7-6-15-5-21 0-10 8-12 24-8 36 4 12 12 19 22 17 5-1 8-1 13 0 11 2 20-7 23-20 3-13-1-27-10-33-6-4-13-4-19 0z" fill="url(#fruit)" stroke="#780d1b" stroke-width="2.5"/>
+  <path d="M48 34c-7 1-13 6-16 12" stroke="#ff9a79" stroke-width="4" stroke-linecap="round" opacity=".78"/>
+  <path d="M50 31c1 5 2 9 1 13" stroke="#f79a74" stroke-width="2" opacity=".8"/>
+  <path d="M26 66c6 11 14 15 23 13" stroke="#ff5445" stroke-width="2" opacity=".6"/>
+</svg>
