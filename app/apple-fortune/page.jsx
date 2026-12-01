@@ -111,7 +111,6 @@ export default function AppleFortunePage() {
               {predictions.length >= multipliers.length ? 'GRILLE COMPLÈTE' : 'PRÉDICTIONS'}
             </button>
           </footer>
-          <p className="fortune-note">Grille de démonstration : les cases affichées ne prédisent pas les résultats réels du jeu.</p>
         </>
       )}
     </main>
