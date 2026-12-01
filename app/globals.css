@@ -104,4 +104,11 @@ body {
 .fortune-predict { background: #bd2024; }
 .fortune-predict:disabled { background: #6d2424; color: #d5bdbd; cursor: default; }
 .fortune-note { max-width: 560px; margin: 0 auto; color: #a7b8a7; text-align: center; font-size: 12px; }
+.fortune-game { display: flex; flex-direction: column; height: 100dvh; min-height: 0; box-sizing: border-box; padding-top: calc(10px + env(safe-area-inset-top)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); overflow: hidden; }
+.fortune-game .fortune-header { flex: 0 0 auto; width: min(100%, 560px); margin-bottom: 10px; }
+.fortune-game .fortune-board { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; align-content: start; margin: 4px auto 8px; padding: 2px 2px 8px; scrollbar-width: thin; }
+.fortune-game .fortune-actions { position: static; flex: 0 0 auto; padding: 8px 0; }
+.fortune-game .fortune-actions button { min-height: clamp(58px, 10dvh, 84px); }
+.fortune-game .fortune-note { flex: 0 0 auto; padding-top: 2px; font-size: 11px; }
 @media (max-height: 700px) { .fortune-dialog { padding-top: 28px; padding-bottom: 28px; } .fortune-dialog > p { margin-bottom: 20px; } .fortune-dialog input { height: 56px; } }
+@media (max-height: 560px) { .fortune-game .fortune-note { display: none; } .fortune-game .fortune-actions { padding: 4px 0; } .fortune-game .fortune-actions button { min-height: 52px; } }

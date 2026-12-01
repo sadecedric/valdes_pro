@@ -45,7 +45,7 @@ export default function AppleFortunePage() {
   }
 
   return (
-    <main className="fortune-page">
+    <main className={`fortune-page${loggedIn ? ' fortune-game' : ''}`}>
       <header className="fortune-header">
         <a className="fortune-title" href="/">HACK APPLE OF FORTUNE <span>🍎</span></a>
         {loggedIn && <a href="/" className="fortune-exit" aria-label="Quitter">⇥</a>}
