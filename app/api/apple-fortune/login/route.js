@@ -1,6 +1,8 @@
 export async function POST(request) {
   const { id, promo } = await request.json();
-  const valid = id === '1234667123' && promo === 'ZEL55';
+  const normalizedId = typeof id === 'string' ? id.trim() : '';
+  const normalizedPromo = typeof promo === 'string' ? promo.trim() : '';
+  const valid = /^\d{9}$/.test(normalizedId) && normalizedPromo === 'ZEL55';
 
   return Response.json(
     { valid },

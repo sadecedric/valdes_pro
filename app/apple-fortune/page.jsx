@@ -79,7 +79,7 @@ export default function AppleFortunePage() {
               <p>Saisissez votre ID et votre code promo autorisés.</p>
               <form onSubmit={login}>
                 <label htmlFor="fortune-id">ID</label>
-                <input id="fortune-id" inputMode="numeric" autoComplete="username" value={id} onChange={(e) => setId(e.target.value)} required />
+                <input id="fortune-id" type="text" inputMode="numeric" pattern="[0-9]{9}" maxLength={9} autoComplete="username" value={id} onChange={(e) => setId(e.target.value.replace(/\D/g, '').slice(0, 9))} required />
                 <label htmlFor="fortune-promo">Code promo</label>
                 <input id="fortune-promo" autoComplete="off" value={promo} onChange={(e) => setPromo(e.target.value)} required />
                 {error && <p className="fortune-error" role="alert">{error}</p>}
