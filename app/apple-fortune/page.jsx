@@ -12,7 +12,6 @@ export default function AppleFortunePage() {
   const [promo, setPromo] = useState('');
   const [error, setError] = useState('');
   const [predictions, setPredictions] = useState([]);
-  const [predictedOdds, setPredictedOdds] = useState(null);
   const [loading, setLoading] = useState(false);
 
   async function login(event) {
@@ -37,11 +36,11 @@ export default function AppleFortunePage() {
   }
 
   function makePredictions() {
-    const nextRow = multipliers.length - 1 - predictions.length;
-    if (nextRow < 0) return;
-
-    setPredictions((current) => [...current, { row: nextRow, col: Math.floor(Math.random() * 5) }]);
-    setPredictedOdds(multipliers[nextRow]);
+    setPredictions((current) => {
+      const nextRow = multipliers.length - 1 - current.length;
+      if (nextRow < 0) return current;
+      return [...current, { row: nextRow, col: Math.floor(Math.random() * 5) }];
+    });
   }
 
   return (
@@ -107,21 +106,11 @@ export default function AppleFortunePage() {
             ))}
           </section>
           <footer className="fortune-actions">
-            <button className="fortune-clear" onClick={() => { setPredictions([]); setPredictedOdds(null); }}>EFFACER LES<br />PRÉDICTIONS</button>
+            <button className="fortune-clear" onClick={() => setPredictions([])}>EFFACER LES<br />PRÉDICTIONS</button>
             <button className="fortune-predict" onClick={makePredictions} disabled={predictions.length >= multipliers.length}>
               {predictions.length >= multipliers.length ? 'GRILLE COMPLÈTE' : 'PRÉDICTIONS'}
             </button>
           </footer>
-          {predictedOdds && (
-            <div className="fortune-odds-backdrop" onClick={() => setPredictedOdds(null)}>
-              <section className="fortune-odds-modal" role="dialog" aria-modal="true" aria-labelledby="fortune-odds-title" onClick={(event) => event.stopPropagation()}>
-                <button className="fortune-close" onClick={() => setPredictedOdds(null)} aria-label="Fermer">×</button>
-                <h2 id="fortune-odds-title">COTE PRÉDITE</h2>
-                <strong>{predictedOdds}</strong>
-                <button className="fortune-submit" onClick={() => setPredictedOdds(null)}>CONTINUER</button>
-              </section>
-            </div>
-          )}
         </>
       )}
     </main>

@@ -110,11 +110,6 @@ body {
 .fortune-game .fortune-actions { position: static; flex: 0 0 auto; padding: 8px 0; }
 .fortune-game .fortune-actions button { min-height: clamp(58px, 10dvh, 84px); }
 .fortune-game .fortune-note { flex: 0 0 auto; padding-top: 2px; font-size: 11px; }
-.fortune-odds-backdrop { position: fixed; z-index: 5; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(0, 0, 0, .78); }
-.fortune-odds-modal { position: relative; width: min(100%, 420px); padding: 38px 24px 26px; border: 2px solid #31572e; border-radius: 22px; background: #001407; text-align: center; box-shadow: 0 18px 70px rgba(0, 0, 0, .5); }
-.fortune-odds-modal h2 { margin: 0 0 14px; color: #ffca42; font-size: 20px; letter-spacing: .04em; }
-.fortune-odds-modal strong { display: block; margin: 10px 0 24px; color: #fff; font-size: clamp(56px, 18vw, 88px); line-height: 1; font-weight: 900; }
-.fortune-odds-modal .fortune-submit { min-height: 60px; }
 .predictor-video-page { display: flex; min-height: 100dvh; flex-direction: column; background: #050505; color: #fff; padding: max(10px, env(safe-area-inset-top)) 14px max(10px, env(safe-area-inset-bottom)); box-sizing: border-box; }
 .predictor-video-header { display: flex; width: min(100%, 560px); min-height: 56px; align-items: center; gap: 12px; margin: 0 auto 10px; }
 .predictor-back { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #202020; color: white; font-size: 28px; text-decoration: none; }
