@@ -12,6 +12,7 @@ export default function AppleFortunePage() {
   const [promo, setPromo] = useState('');
   const [error, setError] = useState('');
   const [predictions, setPredictions] = useState([]);
+  const [predictedOdds, setPredictedOdds] = useState(null);
   const [loading, setLoading] = useState(false);
 
   async function login(event) {
@@ -36,12 +37,11 @@ export default function AppleFortunePage() {
   }
 
   function makePredictions() {
-    setPredictions((current) => {
-      const next = [...current];
-      const nextRow = multipliers.length - 1 - next.length;
-      if (nextRow >= 0) next.push({ row: nextRow, col: Math.floor(Math.random() * 5) });
-      return next;
-    });
+    const nextRow = multipliers.length - 1 - predictions.length;
+    if (nextRow < 0) return;
+
+    setPredictions((current) => [...current, { row: nextRow, col: Math.floor(Math.random() * 5) }]);
+    setPredictedOdds(multipliers[nextRow]);
   }
 
   return (
@@ -79,7 +79,8 @@ export default function AppleFortunePage() {
               <p>Saisissez votre ID et votre code promo autorisés.</p>
               <form onSubmit={login}>
                 <label htmlFor="fortune-id">ID</label>
-                <input id="fortune-id" type="text" inputMode="numeric" pattern="[0-9]{9}" maxLength={9} autoComplete="username" value={id} onChange={(e) => setId(e.target.value.replace(/\D/g, '').slice(0, 9))} required />
+                <input id="fortune-id" type="text" inputMode="numeric" pattern="[0-9]{9}" maxLength={9} autoComplete="username" aria-describedby="fortune-id-help" value={id} onChange={(e) => setId(e.target.value.replace(/\D/g, '').slice(0, 9))} required />
+                <p id="fortune-id-help" className="text-sm leading-relaxed text-white/80">Saisissez l’ID reçu sur le bookmaker (1XBET ou PARIPESA) après votre inscription.</p>
                 <label htmlFor="fortune-promo">Code promo</label>
                 <input id="fortune-promo" autoComplete="off" value={promo} onChange={(e) => setPromo(e.target.value)} required />
                 {error && <p className="fortune-error" role="alert">{error}</p>}
@@ -106,11 +107,21 @@ export default function AppleFortunePage() {
             ))}
           </section>
           <footer className="fortune-actions">
-            <button className="fortune-clear" onClick={() => setPredictions([])}>EFFACER LES<br />PRÉDICTIONS</button>
+            <button className="fortune-clear" onClick={() => { setPredictions([]); setPredictedOdds(null); }}>EFFACER LES<br />PRÉDICTIONS</button>
             <button className="fortune-predict" onClick={makePredictions} disabled={predictions.length >= multipliers.length}>
               {predictions.length >= multipliers.length ? 'GRILLE COMPLÈTE' : 'PRÉDICTIONS'}
             </button>
           </footer>
+          {predictedOdds && (
+            <div className="fortune-odds-backdrop" onClick={() => setPredictedOdds(null)}>
+              <section className="fortune-odds-modal" role="dialog" aria-modal="true" aria-labelledby="fortune-odds-title" onClick={(event) => event.stopPropagation()}>
+                <button className="fortune-close" onClick={() => setPredictedOdds(null)} aria-label="Fermer">×</button>
+                <h2 id="fortune-odds-title">COTE PRÉDITE</h2>
+                <strong>{predictedOdds}</strong>
+                <button className="fortune-submit" onClick={() => setPredictedOdds(null)}>CONTINUER</button>
+              </section>
+            </div>
+          )}
         </>
       )}
     </main>

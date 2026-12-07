@@ -109,9 +109,16 @@ export default function Page() {
               <button
                 key={q}
                 type="button"
-                onClick={() => q.toLocaleLowerCase('fr').includes('apple of fortune')
-                  ? router.push('/apple-fortune')
-                  : handleSend(q)}
+                onClick={() => {
+                  const question = q.toLocaleLowerCase('fr');
+                  if (question.includes('comment avoir le bot de prediction')) {
+                    router.push('/comment-avoir-bot');
+                  } else if (question.includes('apple of fortune')) {
+                    router.push('/apple-fortune');
+                  } else {
+                    handleSend(q);
+                  }
+                }}
                 disabled={isLoading}
                 className="w-full rounded-2xl border-2 border-violet-300 bg-white/70 px-4 py-3.5 text-left text-[15px] font-bold text-violet-800 transition-colors hover:bg-violet-100 active:scale-[0.99] disabled:opacity-50 dark:border-violet-500/40 dark:bg-slate-900/60 dark:text-violet-200 dark:hover:bg-slate-800"
               >
