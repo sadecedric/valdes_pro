@@ -78,7 +78,7 @@ export default function AppleFortunePage() {
               <p>Saisissez votre ID et votre code promo autorisés.</p>
               <form onSubmit={login}>
                 <label htmlFor="fortune-id">ID</label>
-                <input id="fortune-id" type="text" inputMode="numeric" pattern="[0-9]{9}" maxLength={9} autoComplete="username" aria-describedby="fortune-id-help" value={id} onChange={(e) => setId(e.target.value.replace(/\D/g, '').slice(0, 9))} required />
+                <input id="fortune-id" type="text" inputMode="numeric" pattern="[0-9]{1,10}" maxLength={10} autoComplete="username" aria-describedby="fortune-id-help" value={id} onChange={(e) => setId(e.target.value.replace(/\D/g, '').slice(0, 10))} required />
                 <p id="fortune-id-help" className="text-sm leading-relaxed text-white/80">Saisissez l’ID reçu sur le bookmaker (1XBET ou PARIPESA) après votre inscription.</p>
                 <label htmlFor="fortune-promo">Code promo</label>
                 <input id="fortune-promo" autoComplete="off" value={promo} onChange={(e) => setPromo(e.target.value)} required />
