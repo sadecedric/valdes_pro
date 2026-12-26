@@ -38,6 +38,10 @@ export default function Page() {
 
   const handleSend = async (text) => {
     const normalizedText = text.toLocaleLowerCase('fr');
+    if (normalizedText.includes('crash')) {
+      router.push('/crash');
+      return;
+    }
     const asksForPredictor = /\b(bot|pr[ée]dicteur|predictor|pr[ée]dictions?)\b/i.test(normalizedText);
     if (asksForPredictor) {
       router.push('/apple-fortune');
@@ -111,7 +115,9 @@ export default function Page() {
                 type="button"
                 onClick={() => {
                   const question = q.toLocaleLowerCase('fr');
-                  if (question.includes('comment avoir le bot de prediction')) {
+                  if (question.includes('crash')) {
+                    router.push('/crash');
+                  } else if (question.includes('comment avoir le bot de prediction')) {
                     router.push('/comment-avoir-bot');
                   } else if (question.includes('apple of fortune')) {
                     router.push('/apple-fortune');
