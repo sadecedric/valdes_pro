@@ -14,7 +14,7 @@ export default function PredictorVideoPage() {
           playsInline
           preload="metadata"
         >
-          <source src="/video-tiktok.mp4" type="video/mp4" />
+          <source src="/video.mp4" type="video/mp4" />
           Votre navigateur ne prend pas en charge la lecture de cette vidéo.
         </video>
       </div>

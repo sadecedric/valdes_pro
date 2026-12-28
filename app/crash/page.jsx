@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { PLATFORMS } from '@/lib/config';
 
+const CRASH_PREDICTOR_URL = 'https://crash-kohl.vercel.app/predictor';
+
 export default function CrashPage() {
-  const router = useRouter();
   const [id, setId] = useState('');
   const [promo, setPromo] = useState('');
   const [error, setError] = useState('');
@@ -29,8 +29,7 @@ export default function CrashPage() {
         setError('Identifiants incorrects. Vérifiez votre ID et votre code promo.');
         return;
       }
-      sessionStorage.setItem('crash_bot_access', 'true');
-      router.replace('/crash/prediction');
+      window.location.assign(CRASH_PREDICTOR_URL);
     } catch {
       setError('Connexion impossible. Réessayez.');
     } finally {

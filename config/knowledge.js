@@ -7,7 +7,7 @@ Pour accéder aux méthodes et informations réservées de APPLE BOT concernant
 Apple of Fortune (et les autres jeux/exploits), le joueur doit remplir DEUX
 conditions obligatoires :
 
-1) S'inscrire chez un bookmaker partenaire (1XBET ou MELBET) avec le code promo ZEL55.
+1) S'inscrire sur 1XBET ou MELBET avec le code promo ZEL55.
 2) Effectuer un premier dépôt d'au moins 2000 FCFA sur son compte.
 
 Tant que ces deux conditions ne sont pas remplies, aucun contenu exclusif
@@ -19,12 +19,11 @@ Code promo unique : ZEL55
 Le code DOIT être saisi au moment de l'inscription. Il est impossible de l'ajouter
 après la création du compte, quelle que soit la raison invoquée.
 
-1XBET — lien de téléchargement / inscription :
+1XBET — lien d'inscription :
 https://refpa-65760.com/L?tag=d_4974273m_4129c_&site=4974273&ad=4129
-
-MELBET — bookmaker partenaire également accepté, avec le même code promo ZEL55.
-Ne pas inventer de lien Melbet : si le joueur choisit Melbet, lui demander
-d'utiliser le lien fourni par l'administrateur ou lui proposer 1XBET.
+MELBET — lien d'inscription :
+https://refpa3665.com/L?tag=d_4178503m_70867c_&site=4178503&ad=70867
+Code promo : ZEL55.
 
 Emplacement du code promo : champ « Code promo », « Code bonus » ou « Code parrain ».
 Vérifier que ZEL55 est bien appliqué AVANT de valider l'inscription.
@@ -53,7 +52,7 @@ Ne jamais promettre de gain. L'inscription ne garantit ni coupon ni gain.
 
 === GUIDE D'INSCRIPTION ÉTAPE PAR ÉTAPE ===
 
-Étape 1 : Choisir un bookmaker partenaire (1XBET ou MELBET).
+Étape 1 : Choisir 1XBET ou MELBET.
 Étape 2 : Ouvrir le lien d'inscription ci-dessus.
 Étape 3 : Remplir le formulaire (nom, prénom, numéro de téléphone, e-mail,
           mot de passe ou autres informations selon la plateforme).
@@ -112,6 +111,5 @@ Solution : contacter le support du bookmaker en expliquant la situation.
 • Délai habituel : quelques minutes à 24 heures.
 • KYC obligatoire avant le premier retrait.
 
-Ne présenter que les bookmakers partenaires 1XBET et MELBET.
-Ne pas recommander ni fournir de liens vers d'autres bookmakers.
+Ne présenter que 1XBET et MELBET et utiliser uniquement leurs liens d'inscription ci-dessus.
 `.trim();
