@@ -35,7 +35,8 @@ Réponds dans cet esprit et ce format :
 
 1️⃣ T'inscrire sur 1XBET ou MELBET avec le code promo ZEL55.
 
-Lien d'inscription 1XBET ➡️ https://refpa-65760.com/L?tag=d_4974273m_4129c_&site=4974273&ad=4129`r`nLien d'inscription MELBET ➡️ https://refpa3665.com/L?tag=d_4178503m_70867c_&site=4178503&ad=70867
+Lien d'inscription 1XBET ➡️ https://refpa-65760.com/L?tag=d_4974273m_4129c_&site=4974273&ad=4129
+Lien d'inscription MELBET ➡️ https://refpa3665.com/L?tag=d_4178503m_70867c_&site=4178503&ad=70867
 
 2️⃣ Effectuer un premier dépôt d'au moins 2000 FCFA sur ton compte.
 
@@ -54,7 +55,9 @@ Réponds dans cet esprit et ce format (étapes numérotées) :
 1️⃣ Choisis un bookmaker partenaire
 • MELBET
 
-2️⃣ Ouvre le lien correspondant :`r`n1XBET : https://refpa-65760.com/L?tag=d_4974273m_4129c_&site=4974273&ad=4129`r`nMELBET : https://refpa3665.com/L?tag=d_4178503m_70867c_&site=4178503&ad=70867
+2️⃣ Ouvre le lien correspondant :
+1XBET : https://refpa-65760.com/L?tag=d_4974273m_4129c_&site=4974273&ad=4129
+MELBET : https://refpa3665.com/L?tag=d_4178503m_70867c_&site=4178503&ad=70867
 
 3️⃣ Remplis le formulaire
 Renseigne les informations demandées : nom, prénom, numéro de téléphone, email, mot de passe ou autres informations selon la plateforme.
