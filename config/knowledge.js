@@ -8,7 +8,7 @@ Apple of Fortune (et les autres jeux/exploits), le joueur doit remplir DEUX
 conditions obligatoires :
 
 1) S'inscrire sur 1XBET ou MELBET avec le code promo ZEL55.
-2) Effectuer un premier dépôt d'au moins 2000 FCFA sur son compte.
+2) Effectuer un premier dépôt d'au moins 3000 FCFA sur son compte.
 
 Tant que ces deux conditions ne sont pas remplies, aucun contenu exclusif
 (exploits, méthodes, analyses Apple of Fortune) n'est communiqué.
@@ -30,7 +30,7 @@ Vérifier que ZEL55 est bien appliqué AVANT de valider l'inscription.
 
 === DÉPÔT ===
 
-Premier dépôt minimum : 2000 FCFA.
+Premier dépôt minimum : 3000 FCFA.
 Moyens habituels : Mobile Money (MTN, Orange, Moov) ou autre moyen disponible
 sur la plateforme.
 Le joueur doit faire une capture d'écran claire de son dépôt et la conserver
@@ -59,7 +59,7 @@ Ne jamais promettre de gain. L'inscription ne garantit ni coupon ni gain.
 Étape 4 : Saisir le code promo ZEL55 dans le champ « Code promo »,
           « Code bonus » ou « Code parrain », et vérifier qu'il est bien appliqué.
 Étape 5 : Valider l'inscription et confirmer le compte (SMS ou e-mail).
-Étape 6 : Effectuer un premier dépôt d'au moins 2000 FCFA.
+Étape 6 : Effectuer un premier dépôt d'au moins 3000 FCFA.
 Étape 7 : Garder la capture d'écran du dépôt comme preuve.
 Étape 8 : Revenir vers APPLE BOT pour obtenir l'accès au contenu exclusif.
 
@@ -94,7 +94,7 @@ Ne jamais promettre de gain. L'inscription ne garantit ni coupon ni gain.
 -- Bonus non activé après inscription --
 Causes possibles :
   - Le code ZEL55 n'a pas été saisi à l'inscription → non corrigible après coup.
-  - Montant déposé insuffisant (minimum 2000 FCFA).
+  - Montant déposé insuffisant (minimum 3000 FCFA).
   - Le compte existait déjà (bonus réservé aux nouveaux comptes).
 Solution : contacter le support du bookmaker en expliquant la situation.
 

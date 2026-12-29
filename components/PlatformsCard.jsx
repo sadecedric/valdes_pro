@@ -29,6 +29,14 @@ function WhatsAppIcon() {
 }
 
 function PlatformLogo({ name }) {
+  if (name === '1XBET') {
+    return (
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1a5ca8] text-[9px] font-black text-white">
+        1X
+      </span>
+    );
+  }
+
   return (
     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#168b51] text-[10px] font-black text-white">
       M
