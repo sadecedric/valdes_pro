@@ -5,6 +5,7 @@ import { PLATFORMS } from '@/lib/config';
 import { verifyDepositImage, verifyPromoImage } from '@/lib/verifyPromoImage';
 
 const promoCode = PLATFORMS.find((platform) => platform.code)?.code || 'ZEL55';
+const showLocalExamples = process.env.NODE_ENV === 'development';
 
 function UploadField({ label, file, onChange }) {
   const inputRef = useRef(null);
@@ -74,11 +75,21 @@ export default function VerificationGate({ onVerified, onClose, initialAccountId
         {step === 1 ? <>
           <h3>📝 Ton inscription</h3><p className="verification-copy">Ajoute une capture nette de l’écran d’inscription où le code promo <strong>{promoCode}</strong> apparaît. Saisis aussi l’ID de ton compte.</p>
           <label className="verification-label" htmlFor="verification-account-id">ID de ton compte</label><input id="verification-account-id" className="verification-input" inputMode="numeric" autoComplete="off" placeholder="Ex : 1331268109" value={accountId} onChange={(event) => { setAccountId(event.target.value.replace(/\D/g, '').slice(0, 10)); setError(''); }} />
-          <UploadField label="Ajouter ma capture d'inscription" file={signupImage} onChange={handleFile(setSignupImage)} />
+
+          {showLocalExamples && <details className="verification-example">
+            <summary>Voir un exemple</summary>
+            <img src="/inscription.jpeg" alt="Exemple de capture avec le code promo" loading="lazy" />
+          </details>}
+<UploadField label="Ajouter ma capture d'inscription" file={signupImage} onChange={handleFile(setSignupImage)} />
           {error && <p className="verification-error" role="alert">{error}</p>}<button className="verification-submit" type="button" onClick={advance} disabled={checking}>{checking ? 'Analyse de la capture…' : 'Vérifier ma capture ✨'}</button>
         </> : <>
           <h3>💰 Ton dépôt</h3><p className="verification-copy">Ajoute une capture lisible du dépôt effectué, avec le montant et la transaction visibles.</p>
-          <UploadField label="Ajouter ma capture de dépôt" file={depositImage} onChange={(file) => { setDepositChecked(false); handleFile(setDepositImage)(file); }} />
+
+          {showLocalExamples && <details className="verification-example">
+            <summary>Voir un exemple</summary>
+            <img src="/depot.jpeg" alt="Exemple de capture de depot" loading="lazy" />
+          </details>}
+<UploadField label="Ajouter ma capture de dépôt" file={depositImage} onChange={(file) => { setDepositChecked(false); handleFile(setDepositImage)(file); }} />
           {error && <p className="verification-error" role="alert">{error}</p>}
           {depositChecked ? <><p className="verification-ready" role="status">✓ Les deux captures ont été reconnues. Tu peux accéder au bot.</p><button className="verification-submit" type="button" onClick={() => { setChecking(true); Promise.resolve(onVerified(accountId)).catch(() => setError('La vérification du compte a échoué. Réessaie.')).finally(() => setChecking(false)); }} disabled={checking}>{checking ? 'Ouverture du bot…' : 'Continuer vers le bot'}</button></> : <button className="verification-submit" type="button" onClick={checkDeposit} disabled={checking}>{checking ? 'Analyse de la capture…' : 'Vérifier ma capture de dépôt ✨'}</button>}
           <button className="verification-secondary" type="button" onClick={() => { setStep(1); setError(''); }}>← Retour à l’inscription</button>

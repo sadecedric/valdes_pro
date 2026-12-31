@@ -227,6 +227,9 @@ body {
 .verification-card h3, .verification-label { color: #f7fbff; }
 .verification-copy, .verification-privacy { color: #c4d4e7; }
 .verification-copy strong { color: #8ee6ff; }
+.verification-example { margin: -4px 0 18px; }
+.verification-example summary { width: fit-content; color: #ef4444; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.verification-example img { display: block; width: auto; max-width: 100%; height: min(38vh, 360px); margin: 12px auto 0; border: 1px solid #5e819f; border-radius: 12px; object-fit: contain; background: #102944; }
 .verification-input { background: #102944; color: #f7fbff; }
 .verification-input::placeholder { color: #9fb5c9; }
 .verification-upload { border-color: #5e819f; background: #102944; color: #8ee6ff; }
