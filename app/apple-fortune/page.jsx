@@ -1,12 +1,13 @@
 'use client';
 
 import { Suspense, useEffect, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { PLATFORMS } from '@/lib/config';
 
 const multipliers = ['×349.68', '×69.93', '×27.97', '×11.18', '×6.71', '×4.02', '×2.41', '×1.93', '×1.54', '×1.23'];
 
 function AppleFortuneContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const [loggedIn, setLoggedIn] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
@@ -15,8 +16,6 @@ function AppleFortuneContent() {
   const [error, setError] = useState('');
   const [predictions, setPredictions] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [choice, setChoice] = useState('');
-  const [showFirstTimeWarning, setShowFirstTimeWarning] = useState(false);
 
   useEffect(() => {
     if (searchParams.get('verified') !== '1') return;
@@ -34,17 +33,17 @@ function AppleFortuneContent() {
         body: JSON.stringify({ id: id.trim(), promo: promo.trim() }),
       });
       if (!response.ok) {
-        setError('Identifiants incorrects. Vérifiez votre ID et votre code promo.');
+        setError('Identifiants incorrects. Vérifie ton ID et ton code promo.');
         return;
       }
-      setLoggedIn(true);
+      sessionStorage.setItem('preverified_apple-fortune_id', id.trim());
+      router.push(`/verification?game=apple-fortune&id=${encodeURIComponent(id.trim())}`);
     } catch {
-      setError('Connexion impossible. Réessayez.');
+      setError('Connexion impossible. Réessaie.');
     } finally {
       setLoading(false);
     }
   }
-
   function makePredictions() {
     setPredictions((current) => {
       const nextRow = multipliers.length - 1 - current.length;
@@ -85,25 +84,16 @@ function AppleFortuneContent() {
             <section className="fortune-dialog" aria-labelledby="login-heading">
               <button className="fortune-close" onClick={() => setShowLogin(false)} aria-label="Fermer">×</button>
               <h1 id="login-heading">ACCÈS AU BOT</h1>
-              {!choice ? <>
-                <p>Choisissez la situation qui vous correspond.</p>
-                <div className="crash-choice-list">
-                  <button type="button" onClick={() => window.location.assign('/verification?game=apple-fortune')}>Je viens de m’inscrire et je veux accéder au bot</button>
-                  <button type="button" onClick={() => setShowFirstTimeWarning(true)}>Je me suis déjà connecté au bot</button>
-                </div>
-              </> : <>
-                <button className="crash-change-choice" type="button" onClick={() => { setChoice(''); setError(''); }}>← Retour aux choix</button>
-                <p>Saisissez l’ID reçu sur la plateforme et le code promo utilisé.</p>
-                <form onSubmit={login}>
-                  <label htmlFor="fortune-id">ID</label>
-                  <input id="fortune-id" type="text" inputMode="numeric" pattern="[0-9]{1,10}" maxLength={10} autoComplete="username" aria-describedby="fortune-id-help" value={id} onChange={(e) => setId(e.target.value.replace(/\D/g, '').slice(0, 10))} required />
-                  <p id="fortune-id-help" className="text-sm leading-relaxed text-white/80">Saisissez l’ID reçu sur 1XBET ou MELBET après votre inscription.</p>
-                  <label htmlFor="fortune-promo">Code promo</label>
-                  <input id="fortune-promo" autoComplete="off" value={promo} onChange={(e) => setPromo(e.target.value)} required />
-                  {error && <p className="fortune-error" role="alert">{error}</p>}
-                  <button className="fortune-submit" type="submit" disabled={loading}>{loading ? 'Validation…' : 'Valider'}</button>
-                </form>
-              </>}
+              <p>Saisis l’ID reçu sur la plateforme et le code promo utilisé. La capture d’écran sera demandée après cette étape.</p>
+              <form onSubmit={login}>
+                <label htmlFor="fortune-id">ID</label>
+                <input id="fortune-id" type="text" inputMode="numeric" pattern="[0-9]{1,10}" maxLength={10} autoComplete="username" aria-describedby="fortune-id-help" value={id} onChange={(e) => setId(e.target.value.replace(/\D/g, '').slice(0, 10))} required />
+                <p id="fortune-id-help" className="text-sm leading-relaxed text-white/80">Saisis l’ID reçu sur 1XBET ou MELBET après ton inscription.</p>
+                <label htmlFor="fortune-promo">Code promo</label>
+                <input id="fortune-promo" autoComplete="off" value={promo} onChange={(e) => setPromo(e.target.value)} required />
+                {error && <p className="fortune-error" role="alert">{error}</p>}
+                <button className="fortune-submit" type="submit" disabled={loading}>{loading ? 'Validation…' : 'Lancer la vérification'}</button>
+              </form>
             </section>
           </>}
         </>
@@ -132,7 +122,6 @@ function AppleFortuneContent() {
           </footer>
         </>
       )}
-      {showFirstTimeWarning && <div className="crash-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setShowFirstTimeWarning(false); }}><section className="crash-warning-modal crash-warning-danger" role="dialog" aria-modal="true" aria-labelledby="fortune-warning-title"><button type="button" className="crash-warning-close" aria-label="Fermer" onClick={() => setShowFirstTimeWarning(false)}>×</button><span className="crash-warning-icon">!</span><h2 id="fortune-warning-title">Attention : déjà connecté au bot ?</h2><p>Cette option fonctionne uniquement si vous vous êtes déjà connecté au bot au moins une fois. Si c’est votre première fois, revenez en arrière et choisissez « Je viens de m’inscrire et je veux accéder au bot » pour envoyer vos captures.</p><div className="crash-warning-actions"><button type="button" className="crash-warning-secondary" onClick={() => setShowFirstTimeWarning(false)}>Retour</button><button type="button" className="crash-warning-primary" onClick={() => { setShowFirstTimeWarning(false); setChoice('returning'); }}>Continuer</button></div></section></div>}
     </main>
   );
 }
