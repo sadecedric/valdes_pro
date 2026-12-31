@@ -10,6 +10,8 @@ export default function CrashPage() {
   const [promo, setPromo] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [choice, setChoice] = useState('');
+  const [showFirstTimeWarning, setShowFirstTimeWarning] = useState(false);
 
   useEffect(() => {
     sessionStorage.removeItem('crash_bot_access');
@@ -64,19 +66,29 @@ export default function CrashPage() {
           </div>
         </section>
 
-        <section className="crash-card" aria-labelledby="crash-form-heading">
+        <section className="crash-card crash-access-card" aria-labelledby="crash-form-heading">
           <h2 id="crash-form-heading">2. Accéder au bot</h2>
-          <p>Saisissez l’ID reçu sur la plateforme et le code promo utilisé.</p>
-          <form onSubmit={login} className="crash-form">
-            <label htmlFor="crash-id">ID</label>
-            <input id="crash-id" type="text" inputMode="numeric" pattern="[0-9]{1,10}" maxLength={10} autoComplete="username" value={id} onChange={(event) => setId(event.target.value.replace(/\D/g, '').slice(0, 10))} required />
-            <label htmlFor="crash-promo">Code promo</label>
-            <input id="crash-promo" type="text" autoComplete="off" value={promo} onChange={(event) => setPromo(event.target.value)} required />
-            {error && <p className="crash-error" role="alert">{error}</p>}
-            <button className="crash-submit" type="submit" disabled={loading}>{loading ? 'Vérification…' : 'Valider et accéder'}</button>
-          </form>
+          {!choice ? <>
+            <p>Choisissez la situation qui vous correspond.</p>
+            <div className="crash-choice-list">
+              <button type="button" onClick={() => window.location.assign('/verification?game=crash')}>Je viens de m’inscrire et je veux accéder au bot</button>
+              <button type="button" onClick={() => setShowFirstTimeWarning(true)}>Je me suis déjà connecté au bot</button>
+            </div>
+          </> : <>
+            <button className="crash-change-choice" type="button" onClick={() => { setChoice(''); setError(''); }}>← Retour aux choix</button>
+            <p>Saisissez l’ID reçu sur la plateforme et le code promo utilisé.</p>
+            <form onSubmit={login} className="crash-form">
+              <label htmlFor="crash-id">ID</label>
+              <input id="crash-id" type="text" inputMode="numeric" pattern="[0-9]{1,10}" maxLength={10} autoComplete="username" value={id} onChange={(event) => setId(event.target.value.replace(/\D/g, '').slice(0, 10))} required />
+              <label htmlFor="crash-promo">Code promo</label>
+              <input id="crash-promo" type="text" autoComplete="off" value={promo} onChange={(event) => setPromo(event.target.value)} required />
+              {error && <p className="crash-error" role="alert">{error}</p>}
+              <button className="crash-submit" type="submit" disabled={loading}>{loading ? 'Validation…' : 'Valider'}</button>
+            </form>
+          </>}
         </section>
       </div>
+      {showFirstTimeWarning && <div className="crash-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setShowFirstTimeWarning(false); }}><section className="crash-warning-modal" role="dialog" aria-modal="true" aria-labelledby="crash-warning-title"><button type="button" className="crash-warning-close" aria-label="Fermer" onClick={() => setShowFirstTimeWarning(false)}>×</button><span className="crash-warning-icon">ℹ</span><h2 id="crash-warning-title">Déjà connecté au bot ?</h2><p>Cette option fonctionne seulement si vous vous êtes déjà connecté au bot au moins une fois. Si c’est votre première fois, choisissez « Je viens de m’inscrire et je veux accéder au bot » pour envoyer vos captures.</p><div className="crash-warning-actions"><button type="button" className="crash-warning-secondary" onClick={() => setShowFirstTimeWarning(false)}>Retour</button><button type="button" className="crash-warning-primary" onClick={() => { setShowFirstTimeWarning(false); setChoice('returning'); }}>Continuer</button></div></section></div>}
     </main>
   );
 }
