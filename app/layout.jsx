@@ -1,4 +1,5 @@
 import './globals.css';
+import CaptureReminder from '@/components/CaptureReminder';
 
 export const metadata = {
   title: 'VALDES PRO',
@@ -12,7 +13,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="fr">
-      <body>{children}</body>
+      <body>
+        {children}
+        <CaptureReminder />
+      </body>
     </html>
   );
 }

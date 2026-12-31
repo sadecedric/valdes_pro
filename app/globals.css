@@ -210,6 +210,15 @@ body {
 .crash-access-card > p { color: #c4d4e7; }
 .crash-submit:hover { background: #78e1f4; }
 .verification-page { background: #10233d; color: #f7fbff; }
+.capture-reminder-backdrop { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; overflow-y: auto; padding: 20px; background: rgb(4 14 28 / 78%); }
+.capture-reminder { box-sizing: border-box; width: min(100%, 520px); padding: 28px; border: 1px solid #456787; border-radius: 22px; background: #193352; color: #f7fbff; box-shadow: 0 24px 70px rgb(0 0 0 / 40%); }
+.capture-reminder-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 15px; background: #214768; font-size: 25px; }
+.capture-reminder h2 { margin: 18px 0 12px; color: #8ee6ff; font-size: 23px; line-height: 1.3; }
+.capture-reminder p, .capture-reminder li { color: #d2dfed; font-size: 16px; line-height: 1.55; }
+.capture-reminder ul { margin: 12px 0; padding-left: 22px; }
+.capture-reminder strong { color: #8ee6ff; }
+.capture-reminder button { display: block; width: 100%; min-height: 50px; margin-top: 22px; border: 0; border-radius: 12px; background: #59d4ed; color: #10233d; font-size: 16px; font-weight: 800; cursor: pointer; }
+.capture-reminder button:hover { background: #78e1f4; }
 .verification-back, .verification-title p, .verification-secondary { color: #8ee6ff; }
 .verification-sparkle, .verification-step.current, .verification-step.done, .verification-track span { background-color: #59d4ed; color: #10233d; }
 .verification-step { background: #193352; color: #8ee6ff; }
